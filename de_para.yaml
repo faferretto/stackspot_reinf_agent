@@ -1,0 +1,33 @@
+mapping:
+  ideEvento:
+    indRetif: "dados_evento.identificacao_retificacao"
+    nrRecibo: "dados_evento.numero_recibo"
+    perApur: "dados_evento.periodo_apuracao"
+    tpAmb: "dados_evento.identificacao_ambiente"
+    procEmi: "dados_evento.processo_emissao_evento"
+    verProc: "dados_evento.versao_aplicativo_emissor"
+
+  ideContri:
+    tpInsc: "dados_contribuinte.tipo_inscricao"
+    nrInsc: "dados_contribuinte.numero_inscricao"
+
+  ideEstab:
+    tpInscEstab: "dados_estabelecimento.tipo_inscricao"
+    nrInscEstab: "dados_estabelecimento.numero_inscricao"
+
+  ideBenef:
+    cpfBenef: "dados_estabelecimento.dados_beneficiario.numero_beneficiario"
+    ideEvtAdic: "dados_estabelecimento.dados_beneficiario.identificador_evento_adicional"
+
+  idePgto:
+    natRend: "dados_estabelecimento.dados_beneficiario.dados_rendimento[0].natureza_rendimento"
+
+  infoPgto:
+    dtFG: "dados_estabelecimento.dados_beneficiario.dados_rendimento[0].dados_pagamento[0].data_fato_gerador"
+    vlrRendBruto: "dados_estabelecimento.dados_beneficiario.dados_rendimento[0].dados_pagamento[0].valor_rendimento_bruto"
+    vlrRendTrib: "dados_estabelecimento.dados_beneficiario.dados_rendimento[0].dados_pagamento[0].valor_rendimento_tributavel"
+    vlrIR: "dados_estabelecimento.dados_beneficiario.dados_rendimento[0].dados_pagamento[0].valor_retencao_imposto_renda"
+
+  id:
+    _id: "identificacao_unica_evento"
+    _xmLns: "FIXO:http://www.reinf.esocial.gov.br/schemas/evt4010PgtosBeneficiarioPF/v2_01_02"

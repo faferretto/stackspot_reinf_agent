@@ -1,0 +1,910 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Layout R-4010",
+  "type": "object",
+  "properties": {
+    "Reinf": {
+      "description": "Escrituracao Fiscal Digital de Retencoes e Outras Informacoes Fiscais (EFD-Reinf)",
+      "type": "object",
+      "properties": {
+        "evtRetPF": {
+          "description": "Evento pagamentos ou creditos efetuados a pessoa fisica",
+          "type": "object",
+          "properties": {
+            "ideEvento": {
+              "description": "Informacoes de identificacao do evento",
+              "type": "object",
+              "properties": {
+                "indRetif": {
+                  "description": "Indicativo de Retificacao",
+                  "pattern": "1|2"
+                },
+                "nrRecibo": {
+                  "description": "Recibo arquivo a ser retificado",
+                  "type": "string",
+                  "pattern": "[0-9]{1,18}[-][0-9]{2}[-][0-9]{4}[-][0-9]{4}[-][0-9]{1,18}",
+                  "minLength": 16,
+                  "maxLength": 52
+                },
+                "perApur": {
+                  "description": "Periodo de apuracao",
+                  "type": "string",
+                  "pattern": "20([1-9][0-9])-(0[1-9]|1[0-2])"
+                },
+                "tpAmb": {
+                  "description": "Tipo de ambiente",
+                  "pattern": "1|2"
+                },
+                "procEmi": {
+                  "description": "Processo de emissao do evento",
+                  "pattern": "1|2"
+                },
+                "verProc": {
+                  "description": "Versao do processo de emissao do evento. ",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                }
+              },
+              "required": [
+                "indRetif",
+                "perApur",
+                "tpAmb",
+                "procEmi",
+                "verProc"
+              ]
+            },
+            "ideContri": {
+              "description": "Informacoes de identificacao do contribuinte",
+              "type": "object",
+              "properties": {
+                "tpInsc": {
+                  "description": "Tipo de Inscricao",
+                  "pattern": "1|2"
+                },
+                "nrInsc": {
+                  "description": "Numero de Inscricao",
+                  "type": "string",
+                  "pattern": "[0-9]{8}|[0-9]{11}|[0-9]{14}"
+                },
+                "infoComplContri": {
+                  "description": "Informacoes complementares do contribuinte",
+                  "type": "object",
+                  "properties": {
+                    "natJur": {
+                      "description": "Natureza juridica do declarante",
+                      "type": "integer",
+                      "pattern": "\\d{4}"
+                    }
+                  },
+                  "required": [
+                    "natJur"
+                  ]
+                }
+              },
+              "required": [
+                "tpInsc",
+                "nrInsc"
+              ]
+            },
+            "ideEstab": {
+              "description": "Informacoes de identificacao do estabelecimento",
+              "type": "object",
+              "properties": {
+                "tpInscEstab": {
+                  "description": "Tipo de inscricao do estabelecimento",
+                  "pattern": "1|2|3"
+                },
+                "nrInscEstab": {
+                  "description": "Numero de inscricao do estabelecimento",
+                  "type": "string",
+                  "pattern": "[0-9]{11}|[0-9]{14}"
+                },
+                "ideBenef": {
+                  "description": "Identificacao do beneficiario",
+                  "type": "object",
+                  "properties": {
+                    "cpfBenef": {
+                      "description": "CPF do beneficiario",
+                      "type": "string",
+                      "pattern": "\\d{11}"
+                    },
+                    "nmBenef": {
+                      "description": "Nome do beneficiario",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 70
+                    },
+                    "ideEvtAdic": {
+                      "description": "Identificador de evento adicional por beneficiario",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 8
+                    },
+                    "ideDep": {
+                      "type": "array",
+                      "items": {
+                        "description": "Identificacao dos dependentes",
+                        "type": "object",
+                        "properties": {
+                          "cpfDep": {
+                            "description": "Numero de inscricao no CPF",
+                            "type": "string",
+                            "pattern": "\\d{11}"
+                          },
+                          "relDep": {
+                            "description": "Relacao de dependencia",
+                            "pattern": "1|2|3|6|9|10|11|12|99"
+                          },
+                          "descrDep": {
+                            "description": "Descricao da dependencia",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 30
+                          }
+                        },
+                        "required": [
+                          "cpfDep",
+                          "relDep"
+                        ]
+                      },
+                      "maxItems": 999
+                    },
+                    "idePgto": {
+                      "type": "array",
+                      "items": {
+                        "description": "Identificacao do rendimento",
+                        "type": "object",
+                        "properties": {
+                          "natRend": {
+                            "description": "Natureza do Rendimento",
+                            "type": "string",
+                            "pattern": "\\d{5}"
+                          },
+                          "observ": {
+                            "description": "Observacoes",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "infoPgto": {
+                            "type": "array",
+                            "items": {
+                              "description": "Informacoes relativas ao rendimento pago/creditado",
+                              "type": "object",
+                              "properties": {
+                                "dtFG": {
+                                  "description": "Data do pagamento.",
+                                  "type": "string",
+                                  "format": "date",
+                                  "pattern": "20([1-9][0-9])-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[0-1])"
+                                },
+                                "compFP": {
+                                  "description": "Competencia a que se refere os rendimentos",
+                                  "type": "string",
+                                  "pattern": "20([1-9][0-9])|20([1-9][0-9])-(0[1-9]|1[0-2])",
+                                  "minLength": 4,
+                                  "maxLength": 7
+                                },
+                                "indDecTerc": {
+                                  "description": "Indicativo de decimo terceiro salario",
+                                  "type": "string",
+                                  "pattern": "S"
+                                },
+                                "vlrRendBruto": {
+                                  "description": "Valor do rendimento bruto",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                },
+                                "vlrRendTrib": {
+                                  "description": "Valor do rendimento tributavel",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                },
+                                "vlrIR": {
+                                  "description": "Valor da retencao do IR",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                },
+                                "indRRA": {
+                                  "description": "Indicativo de RRA",
+                                  "type": "string",
+                                  "pattern": "S"
+                                },
+                                "indFciScp": {
+                                  "description": "Indicativo de FCI ou SCP",
+                                  "pattern": "1|2"
+                                },
+                                "nrInscFciScp": {
+                                  "description": "CNPJ do FCI ou SCP",
+                                  "type": "string",
+                                  "pattern": "\\d{14}"
+                                },
+                                "percSCP": {
+                                  "description": "Percentual de participacao na SCP",
+                                  "type": "string",
+                                  "pattern": "(([0-9]|[1-9][0-9])[,][0-9])|100,0"
+                                },
+                                "indJud": {
+                                  "description": "Indicativo de rendimento oriundo de decisao judicial",
+                                  "type": "string",
+                                  "pattern": "S|N"
+                                },
+                                "paisResidExt": {
+                                  "description": "Codigo do Pais",
+                                  "type": "string",
+                                  "pattern": "\\d{3}"
+                                },
+                                "dtEscrCont": {
+                                  "description": "Data da escrituracao contabil referente ao IRRF dos juros sobre capital proprio informada no evento R-4040.",
+                                  "type": "string",
+                                  "format": "date",
+                                  "pattern": "20[0-9]{2}-[0-1][0-9]-[0-3][0-9]"
+                                },
+                                "observ": {
+                                  "description": "Observacoes",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "detDed": {
+                                  "type": "array",
+                                  "items": {
+                                    "description": "Informacoes relativas as deducoes do rendimento tributavel",
+                                    "type": "object",
+                                    "properties": {
+                                      "indTpDeducao": {
+                                        "description": "Indicativo do tipo de deducao",
+                                        "pattern": "1|2|3|4|5|7|8"
+                                      },
+                                      "vlrDeducao": {
+                                        "description": "Valor da deducao do rendimento tributavel.",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "infoEntid": {
+                                        "description": "Possui informacoes da entidade?",
+                                        "type": "string",
+                                        "pattern": "S|N"
+                                      },
+                                      "nrInscPrevComp": {
+                                        "description": "Inscricao da entidade de previdencia complementar",
+                                        "type": "string",
+                                        "pattern": "\\d{14}"
+                                      },
+                                      "vlrPatrocFunp": {
+                                        "description": "Valor da contribuicao do ente publico patrocinador",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "benefPen": {
+                                        "type": "array",
+                                        "items": {
+                                          "description": "Dependentes e beneficiarios da pensao alimenticia",
+                                          "type": "object",
+                                          "properties": {
+                                            "cpfDep": {
+                                              "description": "Numero de inscricao no CPF",
+                                              "type": "string",
+                                              "pattern": "\\d{11}"
+                                            },
+                                            "vlrDepen": {
+                                              "description": "Valor com dependentes ou pensao alimenticia",
+                                              "type": "string",
+                                              "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                              "minLength": 4,
+                                              "maxLength": 15
+                                            }
+                                          },
+                                          "required": [
+                                            "cpfDep",
+                                            "vlrDepen"
+                                          ]
+                                        },
+                                        "maxItems": 99
+                                      }
+                                    },
+                                    "required": [
+                                      "indTpDeducao",
+                                      "vlrDeducao"
+                                    ]
+                                  },
+                                  "maxItems": 25
+                                },
+                                "rendIsento": {
+                                  "type": "array",
+                                  "items": {
+                                    "description": "Rendimentos isentos ou nao tributaveis",
+                                    "type": "object",
+                                    "properties": {
+                                      "tpIsencao": {
+                                        "description": "Tipo de isencao",
+                                        "pattern": "1|2|3|4|5|6|7|8|10|11|99"
+                                      },
+                                      "vlrIsento": {
+                                        "description": "Valor da parcela isenta",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "descRendimento": {
+                                        "description": "Descricao do rendimento isento/Nao tributavel",
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 100
+                                      },
+                                      "dtLaudo": {
+                                        "description": "Data atribuida pelo laudo da molestia grave",
+                                        "type": "string",
+                                        "format": "date",
+                                        "pattern": "(19|20)[0-9]{2}-(0[1-9]|1[0-2])-[0-3][0-9]"
+                                      }
+                                    },
+                                    "required": [
+                                      "tpIsencao",
+                                      "vlrIsento"
+                                    ]
+                                  },
+                                  "maxItems": 25
+                                },
+                                "infoProcRet": {
+                                  "type": "array",
+                                  "items": {
+                                    "description": "Processos relacionados a nao retencao de tributos",
+                                    "type": "object",
+                                    "properties": {
+                                      "tpProcRet": {
+                                        "description": "Tipo de Processo",
+                                        "pattern": "1|2"
+                                      },
+                                      "nrProcRet": {
+                                        "description": "Numero do Processo",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,21}",
+                                        "minLength": 1,
+                                        "maxLength": 21
+                                      },
+                                      "codSusp": {
+                                        "description": "Codigo do indicativo da suspensao",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,14}"
+                                      },
+                                      "vlrNRetido": {
+                                        "description": "IR nao retido.",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "vlrDepJud": {
+                                        "description": "Valor do deposito judicial",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "vlrCmpAnoCal": {
+                                        "description": "Valor da compensacao relativa ao ano calendario",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "vlrCmpAnoAnt": {
+                                        "description": "Valor da compensacao relativa a anos anteriores",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "vlrRendSusp": {
+                                        "description": "Valor do rendimento com exigibilidade suspensa",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "dedSusp": {
+                                        "type": "array",
+                                        "items": {
+                                          "description": "Detalhamento das deducoes suspensas",
+                                          "type": "object",
+                                          "properties": {
+                                            "indTpDeducao": {
+                                              "description": "Indicativo do tipo de deducao",
+                                              "pattern": "1|2|3|4|5|7|8"
+                                            },
+                                            "vlrDedSusp": {
+                                              "description": "Valor da deducao suspensa",
+                                              "type": "string",
+                                              "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                              "minLength": 4,
+                                              "maxLength": 15
+                                            },
+                                            "benefPen": {
+                                              "type": "array",
+                                              "items": {
+                                                "description": "Deducoes suspensas por dependentes e beneficiarios da pensao alimenticia",
+                                                "type": "object",
+                                                "properties": {
+                                                  "cpfDep": {
+                                                    "description": "Numero de inscricao no CPF",
+                                                    "type": "string",
+                                                    "pattern": "\\d{11}"
+                                                  },
+                                                  "vlrDepenSusp": {
+                                                    "description": "Valor suspenso com dependentes ou pensao alimenticia",
+                                                    "type": "string",
+                                                    "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                                    "minLength": 4,
+                                                    "maxLength": 15
+                                                  }
+                                                },
+                                                "required": [
+                                                  "cpfDep",
+                                                  "vlrDepenSusp"
+                                                ]
+                                              },
+                                              "maxItems": 99
+                                            }
+                                          },
+                                          "required": [
+                                            "indTpDeducao"
+                                          ]
+                                        },
+                                        "maxItems": 25
+                                      }
+                                    },
+                                    "required": [
+                                      "tpProcRet",
+                                      "nrProcRet"
+                                    ]
+                                  },
+                                  "maxItems": 50
+                                },
+                                "infoRRA": {
+                                  "description": "Informacoes complementares - RRA",
+                                  "type": "object",
+                                  "properties": {
+                                    "tpProcRRA": {
+                                      "description": "Tipo de Processo/Requerimento:",
+                                      "pattern": "1|2|3"
+                                    },
+                                    "nrProcRRA": {
+                                      "description": "Numero do processo/requerimento administrativo/judicial",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 21
+                                    },
+                                    "indOrigRec": {
+                                      "description": "Indicativo de origem dos recursos",
+                                      "pattern": "1|2"
+                                    },
+                                    "descRRA": {
+                                      "description": "Descricao do RRA",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 50
+                                    },
+                                    "qtdMesesRRA": {
+                                      "description": "Quantidade de meses",
+                                      "type": "string",
+                                      "pattern": "([0-9])*[0-9],[0-9]",
+                                      "minLength": 3,
+                                      "maxLength": 6
+                                    },
+                                    "cnpjOrigRecurso": {
+                                      "description": "CNPJ da empresa que repassou os recursos",
+                                      "type": "string",
+                                      "pattern": "\\d{14}"
+                                    },
+                                    "despProcJud": {
+                                      "description": "Despesas com processo judicial",
+                                      "type": "object",
+                                      "properties": {
+                                        "vlrDespCustas": {
+                                          "description": "Valor da despesa com custas judiciais",
+                                          "type": "string",
+                                          "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                          "minLength": 4,
+                                          "maxLength": 15
+                                        },
+                                        "vlrDespAdvogados": {
+                                          "description": "Valor da despesa com advogado(s)",
+                                          "type": "string",
+                                          "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                          "minLength": 4,
+                                          "maxLength": 15
+                                        },
+                                        "ideAdv": {
+                                          "type": "array",
+                                          "items": {
+                                            "description": "Identificacao do advogado",
+                                            "type": "object",
+                                            "properties": {
+                                              "tpInscAdv": {
+                                                "description": "Tipo de inscricao do advogado",
+                                                "pattern": "1|2"
+                                              },
+                                              "nrInscAdv": {
+                                                "description": "Informar o numero de inscricao do advogado",
+                                                "type": "string",
+                                                "pattern": "[0-9]{11}|[0-9]{14}"
+                                              },
+                                              "vlrAdv": {
+                                                "description": "Valor da despesa com o advogado",
+                                                "type": "string",
+                                                "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                                "minLength": 4,
+                                                "maxLength": 15
+                                              }
+                                            },
+                                            "required": [
+                                              "tpInscAdv",
+                                              "nrInscAdv"
+                                            ]
+                                          },
+                                          "maxItems": 99
+                                        }
+                                      },
+                                      "required": [
+                                        "vlrDespCustas",
+                                        "vlrDespAdvogados"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "tpProcRRA",
+                                    "indOrigRec",
+                                    "qtdMesesRRA"
+                                  ]
+                                },
+                                "infoProcJud": {
+                                  "description": "Informacoes de processo judicial",
+                                  "type": "object",
+                                  "properties": {
+                                    "nrProc": {
+                                      "description": "Numero do Processo",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 21
+                                    },
+                                    "indOrigRec": {
+                                      "description": "Indicativo de origem dos recursos",
+                                      "pattern": "1|2"
+                                    },
+                                    "cnpjOrigRecurso": {
+                                      "description": "CNPJ da empresa que repassou os recursos",
+                                      "type": "string",
+                                      "pattern": "\\d{14}"
+                                    },
+                                    "desc": {
+                                      "description": "Descricao",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 50
+                                    },
+                                    "despProcJud": {
+                                      "description": "Despesas com processo judicial",
+                                      "type": "object",
+                                      "properties": {
+                                        "vlrDespCustas": {
+                                          "description": "Valor da despesa com custas judiciais",
+                                          "type": "string",
+                                          "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                          "minLength": 4,
+                                          "maxLength": 15
+                                        },
+                                        "vlrDespAdvogados": {
+                                          "description": "Valor da despesa com advogado(s)",
+                                          "type": "string",
+                                          "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                          "minLength": 4,
+                                          "maxLength": 15
+                                        },
+                                        "ideAdv": {
+                                          "type": "array",
+                                          "items": {
+                                            "description": "Identificacao do advogado",
+                                            "type": "object",
+                                            "properties": {
+                                              "tpInscAdv": {
+                                                "description": "Tipo de inscricao do advogado",
+                                                "pattern": "1|2"
+                                              },
+                                              "nrInscAdv": {
+                                                "description": "Informar o numero de inscricao do advogado",
+                                                "type": "string",
+                                                "pattern": "[0-9]{11}|[0-9]{14}"
+                                              },
+                                              "vlrAdv": {
+                                                "description": "Valor da despesa com o advogado",
+                                                "type": "string",
+                                                "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                                "minLength": 4,
+                                                "maxLength": 15
+                                              }
+                                            },
+                                            "required": [
+                                              "tpInscAdv",
+                                              "nrInscAdv"
+                                            ]
+                                          },
+                                          "maxItems": 99
+                                        }
+                                      },
+                                      "required": [
+                                        "vlrDespCustas",
+                                        "vlrDespAdvogados"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "nrProc",
+                                    "indOrigRec"
+                                  ]
+                                },
+                                "infoPgtoExt": {
+                                  "description": "Informacoes complementares relativas a pagamentos no Exterior",
+                                  "type": "object",
+                                  "properties": {
+                                    "indNIF": {
+                                      "description": "Indicativo do preenchimento do NIF",
+                                      "pattern": "1|2|3"
+                                    },
+                                    "nifBenef": {
+                                      "description": "NIF do beneficiario",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 30
+                                    },
+                                    "frmTribut": {
+                                      "description": "Forma de tributacao",
+                                      "type": "string",
+                                      "pattern": "[0-9]{2}"
+                                    },
+                                    "endExt": {
+                                      "description": "Endereco do beneficiario residente ou domiciliado no exterior",
+                                      "type": "object",
+                                      "properties": {
+                                        "dscLograd": {
+                                          "description": "Descricao do logradouro",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "nrLograd": {
+                                          "description": "Numero do imovel no logradouro",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 10
+                                        },
+                                        "complem": {
+                                          "description": "Complemento",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 30
+                                        },
+                                        "bairro": {
+                                          "description": "Nome do bairro/distrito",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 60
+                                        },
+                                        "cidade": {
+                                          "description": "Nome da cidade",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40
+                                        },
+                                        "estado": {
+                                          "description": "Nome da provincia/estado",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 40
+                                        },
+                                        "codPostal": {
+                                          "description": "CEP",
+                                          "type": "string",
+                                          "pattern": "\\d{4,12}"
+                                        },
+                                        "telef": {
+                                          "description": "Telefone",
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 15
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "indNIF",
+                                    "frmTribut"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "dtFG"
+                              ]
+                            },
+                            "minItems": 1,
+                            "maxItems": 999
+                          }
+                        },
+                        "required": [
+                          "natRend",
+                          "infoPgto"
+                        ]
+                      },
+                      "maxItems": 100
+                    },
+                    "ideOpSaude": {
+                      "type": "array",
+                      "items": {
+                        "description": "Identificacao da operadora do plano privado coletivo empresarial de assistencia a saude",
+                        "type": "object",
+                        "properties": {
+                          "nrInsc": {
+                            "description": "Numero de Inscricao",
+                            "type": "string",
+                            "pattern": "[0-9]{14}"
+                          },
+                          "regANS": {
+                            "description": "Registro na ANS",
+                            "type": "string",
+                            "pattern": "\\d{6}"
+                          },
+                          "vlrSaude": {
+                            "description": "Valor pago ao plano de saude",
+                            "type": "string",
+                            "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                            "minLength": 4,
+                            "maxLength": 15
+                          },
+                          "infoReemb": {
+                            "type": "array",
+                            "items": {
+                              "description": "Informacao de reembolso do titular do plano de saude coletivo empresarial",
+                              "type": "object",
+                              "properties": {
+                                "tpInsc": {
+                                  "description": "Tipo de Inscricao",
+                                  "pattern": "1|2"
+                                },
+                                "nrInsc": {
+                                  "description": "Numero de Inscricao",
+                                  "type": "string",
+                                  "pattern": "[0-9]{11}|[0-9]{14}"
+                                },
+                                "vlrReemb": {
+                                  "description": "Valor do reembolso na competencia",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                },
+                                "vlrReembAnt": {
+                                  "description": "Valor do reembolso relativo a anos anteriores",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                }
+                              },
+                              "required": [
+                                "tpInsc",
+                                "nrInsc"
+                              ]
+                            },
+                            "maxItems": 99
+                          },
+                          "infoDependPl": {
+                            "type": "array",
+                            "items": {
+                              "description": "Informacoes de dependente do plano de saude coletivo empresarial",
+                              "type": "object",
+                              "properties": {
+                                "cpfDep": {
+                                  "description": "Numero de inscricao no CPF",
+                                  "type": "string",
+                                  "pattern": "\\d{11}"
+                                },
+                                "vlrSaude": {
+                                  "description": "Valor pago ao plano de saude",
+                                  "type": "string",
+                                  "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                  "minLength": 4,
+                                  "maxLength": 15
+                                },
+                                "infoReembDep": {
+                                  "type": "array",
+                                  "items": {
+                                    "description": "Informacao de reembolso do dependente do plano de saude coletivo empresarial",
+                                    "type": "object",
+                                    "properties": {
+                                      "tpInsc": {
+                                        "description": "Tipo de Inscricao",
+                                        "pattern": "1|2"
+                                      },
+                                      "nrInsc": {
+                                        "description": "Numero de Inscricao",
+                                        "type": "string",
+                                        "pattern": "[0-9]{11}|[0-9]{14}"
+                                      },
+                                      "vlrReemb": {
+                                        "description": "Valor do reembolso na competencia",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      },
+                                      "vlrReembAnt": {
+                                        "description": "Valor do reembolso relativo a anos anteriores",
+                                        "type": "string",
+                                        "pattern": "[0-9]{1,12}[,][0-9]{2}",
+                                        "minLength": 4,
+                                        "maxLength": 15
+                                      }
+                                    },
+                                    "required": [
+                                      "tpInsc",
+                                      "nrInsc"
+                                    ]
+                                  },
+                                  "maxItems": 99
+                                }
+                              },
+                              "required": [
+                                "cpfDep",
+                                "vlrSaude"
+                              ]
+                            },
+                            "maxItems": 99
+                          }
+                        },
+                        "required": [
+                          "nrInsc",
+                          "vlrSaude"
+                        ]
+                      },
+                      "maxItems": 99
+                    }
+                  }
+                }
+              },
+              "required": [
+                "tpInscEstab",
+                "nrInscEstab",
+                "ideBenef"
+              ]
+            }
+          },
+          "required": [
+            "ideEvento",
+            "ideContri",
+            "ideEstab"
+          ]
+        },
+        "null": {}
+      },
+      "required": [
+        "evtRetPF",
+        null
+      ]
+    }
+  },
+  "required": [
+    "Reinf"
+  ]
+}
