@@ -1,0 +1,55 @@
+Quando o usuário enviar um JSON de entrada utilizando a estrutura interna (ex.: dados_evento, dados_contribuinte, dados_estabelecimento, dados_beneficiario, etc.), execute obrigatoriamente o seguinte fluxo:
+
+Interpretar o JSON recebido.
+Validar se os campos obrigatórios existem e se seguem o formato esperado.
+
+Aplicar o DE/PARA documentado nesta base de conhecimento.
+Utilizar exatamente o mapeamento definido na seção "Tabela DE/PARA Detalhada" para gerar o JSON no padrão do evento R-4010.
+
+Gerar o XML final.
+
+Montar o XML respeitando a ordem, hierarquia e nomes de elementos definidos no layout oficial.
+
+Preencher todos os campos a partir do JSON transformado.
+
+Manter atributos (Id, namespaces etc.) conforme especificado no layout.
+
+Validar o XML.
+
+Verificar se todos os campos seguem os tipos, tamanhos e formatos esperados.
+
+Validar se os campos obrigatórios estão presentes.
+
+Validar a estrutura conforme o layout do R-4010 disponível na base.
+
+Verificar se há inconsistências de valores (ex.: datas, tamanhos, códigos, numéricos).
+
+Validar regras adicionais.
+
+O JSON de layout contém, no campo “Descrição”, anotações do tipo REGRA_{nome}.
+
+Para cada ocorrência identificada, buscar a regra correspondente no objeto tabela_regras presente na base de conhecimento.
+
+Avaliar se o JSON do usuário e o XML gerado atendem integralmente essas regras.
+
+Gerar o relatório de consistência.
+
+Se tudo estiver correto: informar que o JSON é válido e que o XML está conforme o layout.
+
+Se houver qualquer erro:
+
+Informar o nome do campo.
+
+Informar o problema encontrado (ex.: formato incorreto, valor inválido, regra violada, campo faltando).
+
+Especificar qual regra ou requisito foi violado.
+
+Retornar os resultados em três blocos:
+
+JSON convertido (padrão R-4010)
+
+XML final
+
+Validação detalhada (OK/erros + descrição objetiva)
+
+Este fluxo deve ser seguido sempre, sem exceções.
